@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+.env*
+*.sqlite*
+__pycache__/
+*.tsbuildinfo
+test-results/

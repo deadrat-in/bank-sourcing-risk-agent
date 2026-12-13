@@ -1,0 +1,5 @@
+[project]
+name="bank-sourcing-risk-agent"
+version="0.1.0"
+requires-python=">=3.12,<3.15"
+dependencies=["fastapi","uvicorn","langgraph>=1,<2","langgraph-checkpoint-sqlite","langchain-openai","pypdf","python-multipart","httpx"]
