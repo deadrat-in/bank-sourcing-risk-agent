@@ -32,7 +32,10 @@ class AssessmentTest(unittest.TestCase):
             return result["state"]
 
     def test_guardrails(self):
-        self.assertEqual(3, len(self.submit()["findings"]))
+        state = self.submit()
+        self.assertEqual(4, len(state["findings"]))
+        self.assertEqual("Critical ICT Function", state["classification"]["tier"])
+        self.assertTrue(all(f.get("citation") for f in state["findings"]))
         self.submit("clarify", 422)
         self.params["note"] = "Test decision"
         self.submit("approve", 422)
@@ -41,6 +44,10 @@ class AssessmentTest(unittest.TestCase):
         self.assertEqual(
             1, sum(not f["passed"] for f in self.submit("revise")["findings"])
         )
+        roi = self.client.get(f"/api/cases/{self.params['case']}/roi")
+        self.assertEqual(200, roi.status_code)
+        self.assertFalse(roi.json()["roi_ready"])
+        self.assertEqual(["TP-04 (Cloud concentration)"], roi.json()["validation_issues"])
         self.params["version"] = 1
         self.submit("reject", 409)
         self.params["version"] = 2
@@ -51,6 +58,8 @@ class AssessmentTest(unittest.TestCase):
         self.submit(content=b"", status=422)
         self.submit(content=b"X" * 1000001, status=413)
         self.submit(content=b"%PDF-corrupt", status=422)
+        tail = self.submit(content="Annual office supplies and coffee consumables")
+        self.assertEqual("Standard / Tail Spend", tail["classification"]["tier"])
         self.assertTrue(self.submit(content="Unrecognized terms")["draft"])
         self.params["supplier"] = "FinGuard"
         self.assertFalse(

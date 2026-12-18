@@ -6,3 +6,5 @@ Primary hosting: Cirrus Cloud, Frankfurt.
 The bank and its regulators have unrestricted audit and inspection rights.
 §3 Termination
 We guarantee 180 days of transition support and a complete data export.
+§4 Data & Subcontractors
+Sub-processors: All personal data and sub-processors remain strictly within EU/EEA with prior written bank approval.

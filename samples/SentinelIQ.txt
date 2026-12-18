@@ -6,3 +6,5 @@ Primary hosting: Nimbus Systems, Frankfurt.
 The bank and its regulators have unrestricted audit and inspection rights.
 §3 Termination
 Transition support will be negotiated after termination.
+§4 Data & Subcontractors
+Sub-processors: All personal data and sub-processors remain strictly within EU/EEA with prior written bank approval.
