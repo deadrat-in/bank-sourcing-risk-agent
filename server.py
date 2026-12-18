@@ -41,6 +41,40 @@ def read(case: UUID):
     return state
 
 
+@app.get("/api/cases/{case}/roi")
+def roi(case: UUID):
+    state = read(case)
+    findings = {f["policy"]: f for f in state.get("findings", [])}
+    provider = state.get("provider") or "Unverified"
+    shared = INVENTORY.get(provider, [])
+    missing = [
+        f"{f['policy']} ({f['title']})"
+        for f in state.get("findings", [])
+        if not f["passed"]
+    ]
+    return {
+        "arrangement_id": str(case),
+        "supplier": state.get("supplier", ""),
+        "revision": state.get("revision", 1),
+        "function_criticality": state.get("classification", {}).get(
+            "tier", "Critical ICT Function"
+        ),
+        "regulatory_regime": state.get("classification", {}).get(
+            "regime", "DORA (EU 2022/2554)"
+        ),
+        "ict_service": "Fraud detection platform",
+        "fourth_party_cloud": provider,
+        "shared_critical_services": shared,
+        "eu_data_residency_verified": findings.get("DP-07", {}).get("passed", False),
+        "audit_rights_verified": findings.get("CT-12", {}).get("passed", False),
+        "exit_plan_verified": findings.get("CT-18", {}).get("passed", False),
+        "decision_status": state.get("status", ""),
+        "human_note": state.get("note", ""),
+        "validation_issues": missing,
+        "roi_ready": not missing,
+    }
+
+
 def parse(file):
     raw = file.file.read(1_000_001)
     if len(raw) > 1_000_000:

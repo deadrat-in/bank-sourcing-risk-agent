@@ -6,3 +6,5 @@ Primary hosting: Cirrus Cloud, Frankfurt.
 Audit access is limited to annual summary reports.
 §3 Termination
 Transition support will be negotiated after termination.
+§4 Data & Subcontractors
+Sub-processors: Analytics telemetry routed via US-East sub-processor without prior approval.

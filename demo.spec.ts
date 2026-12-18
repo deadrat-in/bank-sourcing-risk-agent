@@ -8,7 +8,10 @@ test("sourcing decision", async ({ page }, info) => {
   await page.screenshot({ path: info.outputPath("event.png"), fullPage: true });
   await click("Run assessment");
   await click("Assess sample bid");
-  await expect(page.getByText("Hold award · 3 open checks")).toBeVisible();
+  await expect(page.getByText("Hold award · 4 open checks")).toBeVisible();
+  await click("DORA Register (RoI)");
+  await expect(page.getByText("Copy RoI JSON")).toBeVisible();
+  await click("Close");
   await click("Request clarification");
   await page.locator("textarea").fill("Require direct audit and exit terms.");
   await click("Confirm decision");

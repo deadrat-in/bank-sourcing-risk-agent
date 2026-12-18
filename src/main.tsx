@@ -42,11 +42,13 @@ const articles: Record<string, string> = {
   "TP-04": "29 · Concentration",
   "CT-12": "30(3)(e) · Audit",
   "CT-18": "30(3)(f) · Exit",
+  "DP-07": "30(2)(a)-(b) · Residency & Subcontracting",
 };
 type Finding = {
   title: string;
   reason: string;
   quote: string;
+  citation?: string;
   policy: string;
   passed: boolean;
   request: string;
@@ -59,6 +61,12 @@ type Assessment = {
   status: string;
   mode: string;
   provider: string;
+  classification?: {
+    tier: string;
+    regime: string;
+    fast_track: boolean;
+    rationale: string;
+  };
   findings: Finding[];
   draft: string;
   log: { message: string; time: string }[];
@@ -95,7 +103,12 @@ const symbols = [
   Settings2,
 ];
 const tabs = ["Event overview", "Risk assessment", "Activity log"];
-const policy = ["Cloud concentration", "Audit rights", "Exit support"];
+const policy = [
+  "Cloud concentration",
+  "Audit rights",
+  "Exit support",
+  "Data residency & 4th-party",
+];
 function Brand({ i }: { i: number }) {
   const Icon = icons[i];
   return (
@@ -134,7 +147,8 @@ function App({ catalog }: { catalog: Catalog }) {
     [progress, L] = useState<string[]>([]),
     [note, N] = useState(""),
     [file, F] = useState<File>(),
-    [menu, U] = useState(false);
+    [menu, U] = useState(false),
+    [roi, R] = useState<Record<string, unknown> | null>(null);
   const s = suppliers[i],
     a = cases[s],
     host = a ? a.provider : hosts[i],
@@ -163,6 +177,19 @@ function App({ catalog }: { catalog: Catalog }) {
     N("");
     F(undefined);
     E("");
+    if (value !== "DORA Register (RoI)") R(null);
+  }
+  async function openRoi() {
+    const id = localStorage[s];
+    if (!id) return;
+    open("DORA Register (RoI)");
+    try {
+      const res = await fetch(`/api/cases/${id}/roi`);
+      if (res.ok) R(await res.json());
+      else E("Could not generate DORA Register of Information.");
+    } catch {
+      E("Could not generate DORA Register of Information.");
+    }
   }
   function go(p: number, t = 0) {
     P(p);
@@ -369,12 +396,12 @@ function App({ catalog }: { catalog: Catalog }) {
   const checks = (
     <Panel title="Assessment scope" extra={<BookOpen size={17} />}>
       {policy.map((p, j) => {
-        const Icon = [Network, LockKeyhole, ScanLine][j];
+        const Icon = [Network, LockKeyhole, ScanLine, Database][j];
         return (
           <div className="line" key={p}>
             <Icon size={18} />
             {p}
-            <small>{["TP-04", "CT-12", "CT-18"][j]}</small>
+            <small>{["TP-04", "CT-12", "CT-18", "DP-07"][j]}</small>
           </div>
         );
       })}
@@ -409,9 +436,16 @@ function App({ catalog }: { catalog: Catalog }) {
         <div className="pad">
           <h3>
             {issues
-              ? "Hold award · " + issues + " open checks"
-              : "All three checks passed"}
+              ? "Hold award · " + issues + (issues === 1 ? " open check" : " open checks")
+              : "All four checks passed"}
           </h3>
+          {a.classification && (
+            <p>
+              <strong>{a.classification.tier}</strong> · {a.classification.regime}
+              {" — "}
+              {a.classification.rationale}
+            </p>
+          )}
           <p>
             {s} · Demo bank policies. Thresholds are illustrative. Final award
             requires human authorization.
@@ -448,6 +482,9 @@ function App({ catalog }: { catalog: Catalog }) {
             <button className="outline" onClick={offer}>
               View proposal
             </button>
+            <button className="outline" onClick={openRoi}>
+              DORA Register (RoI)
+            </button>
           </div>
         </div>
       </Panel>
@@ -463,6 +500,11 @@ function App({ catalog }: { catalog: Catalog }) {
         >
           <div className="pad">
             <p>{f.reason}</p>
+            {f.citation && (
+              <p className="muted">
+                <strong>Source:</strong> {f.citation}
+              </p>
+            )}
             <blockquote>{f.quote || "No matching evidence found"}</blockquote>
             {!f.passed && <b>{f.request}</b>}
             <a
@@ -481,7 +523,7 @@ function App({ catalog }: { catalog: Catalog }) {
   ) : (
     <Panel title={s}>
       <div className="pad">
-        Select Run assessment to review this proposal against the bank’s three
+        Select Run assessment to review this proposal against the bank’s four
         policies.
       </div>
     </Panel>
@@ -535,6 +577,8 @@ function App({ catalog }: { catalog: Catalog }) {
       "Require unrestricted bank and regulator access.",
       "CT-18 · Exit support",
       "Require 180 days of support and full data export.",
+      "DP-07 · Data residency & 4th-party",
+      "Require EU/EEA processing and prior written approval for sub-processors.",
     ],
   ];
   const sample = pages[page];
@@ -732,6 +776,30 @@ function App({ catalog }: { catalog: Catalog }) {
                     {a ? "View assessment" : "Run assessment"}
                   </button>
                 </>
+              ) : modal === "DORA Register (RoI)" ? (
+                roi ? (
+                  <>
+                    <p>
+                      <strong>Status:</strong>{" "}
+                      {roi.roi_ready
+                        ? "Ready for EU Register of Information"
+                        : `Blocked · ${(roi.validation_issues as string[]).length} validation issue(s)`}
+                    </p>
+                    <pre>{JSON.stringify(roi, null, 2)}</pre>
+                    <button
+                      className="primary"
+                      onClick={() =>
+                        navigator.clipboard?.writeText(
+                          JSON.stringify(roi, null, 2),
+                        )
+                      }
+                    >
+                      Copy RoI JSON
+                    </button>
+                  </>
+                ) : (
+                  <p>Loading DORA Register of Information…</p>
+                )
               ) : modal === "Notifications" ? (
                 <p>
                   {
