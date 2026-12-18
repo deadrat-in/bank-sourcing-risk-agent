@@ -3,7 +3,7 @@ test.use({ channel: "chrome", viewport: { width: 1366, height: 925 } });
 test("sourcing decision", async ({ page }, info) => {
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
-  await page.goto("http://127.0.0.1:8027");
+  await page.goto("http://127.0.0.1:8027/live.html");
   await expect(page.getByText("Supplier bids")).toBeVisible();
   await page.screenshot({ path: info.outputPath("event.png"), fullPage: true });
   await click("Run assessment");
@@ -48,7 +48,7 @@ test("sourcing decision", async ({ page }, info) => {
   });
 });
 test("replacement offer and navigation", async ({ page }) => {
-  await page.goto("http://127.0.0.1:8027");
+  await page.goto("http://127.0.0.1:8027/live.html");
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).first().click();
   await click("Open NordicShield proposal");

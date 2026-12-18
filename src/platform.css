@@ -1,0 +1,487 @@
+.platform {
+  --sidebar: 232px;
+  --blue: #5245d5;
+}
+.side,
+.mobileSide {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 14px 20px;
+}
+.side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar);
+  border-right: 1px solid var(--edge);
+  overflow: auto;
+}
+.mobileSide {
+  min-height: 92dvh;
+  padding: 0;
+}
+button.brand {
+  height: 68px;
+  flex: none;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  margin-left: 13px;
+}
+.group {
+  font-size: 10px;
+  font-weight: 670;
+  color: #8490a7;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 24px 12px 10px;
+}
+button.navItem {
+  color: #53617b;
+  font-size: 14px;
+  font-weight: 530;
+  border-radius: 9px;
+  padding: 12px;
+  width: 100%;
+  gap: 11px;
+}
+button.navItem:hover,
+.listRow:hover {
+  background: #f6f7fc;
+}
+button.navItem[aria-current] {
+  background: #edecff;
+  color: #483bc4;
+  font-weight: 660;
+}
+.navItem b {
+  margin-left: auto;
+  background: var(--purple);
+  font-size: 11px;
+  color: white;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+.account,
+.toolbar,
+.org,
+.metrics span,
+.textlink,
+.tabStrip,
+.allocation,
+.allocation > div:last-child > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.account {
+  padding: 20px 9px 0;
+  border-top: 1px solid var(--edge);
+  font-weight: 630;
+  margin-top: 30px;
+}
+.shell {
+  margin-left: var(--sidebar);
+}
+.toolbar {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+  height: 68px;
+  padding: 0 3.4%;
+  gap: 24px;
+  color: #556581;
+}
+.org {
+  font-weight: 660;
+  color: #293656;
+}
+.toolbar button.lookup {
+  font-size: 13px;
+  border-left: 1px solid var(--edge);
+  padding-left: 22px;
+  color: var(--sub);
+}
+.toolbar button:hover,
+button.crumb:hover {
+  color: var(--purple);
+}
+button.hamburger {
+  display: none;
+}
+.shell main {
+  width: min(93.2%, 1280px);
+  padding: 28px 0 46px;
+}
+.pageTitle {
+  margin-bottom: 22px;
+}
+.pageTitle h1 {
+  margin: 0;
+  letter-spacing: -0.04em;
+  font-size: clamp(26px, 2.3vw, 34px);
+  overflow-wrap: anywhere;
+}
+.pageTitle p,
+.task p,
+.localNote {
+  color: var(--sub);
+  margin-top: 5px;
+}
+.pageTitle > small {
+  margin-bottom: 9px;
+}
+.shell button.crumb {
+  color: var(--purple);
+}
+.metrics,
+.facts,
+.duo {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.metrics button.metric,
+.facts > div {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--edge);
+  padding: 18px 20px;
+  box-shadow: 0 2px 4px #1b266405;
+}
+.metrics button.metric:hover {
+  border-color: #aba4f6;
+  box-shadow: 0 4px 12px #2832840d;
+}
+.metrics span {
+  font-size: 13px;
+  font-weight: 570;
+  color: #4d5d78;
+  gap: 8px;
+}
+.metrics span svg {
+  color: var(--purple);
+}
+.metrics b {
+  font-size: 30px;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+}
+.metrics button.metric:last-child {
+  background: linear-gradient(115deg, #202453, #38308c);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.metric:last-child:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse at 116% -32%,
+    transparent 0 7px,
+    #aba8ff44 8px,
+    transparent 9px
+  );
+  mask-image: linear-gradient(100deg, transparent 40%, black);
+}
+.metric:last-child :is(span, small, span svg) {
+  color: #dfdeff;
+}
+.facts b {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.duo {
+  grid-template-columns: 1.25fr 1fr;
+}
+.shell .task {
+  align-items: flex-start;
+  text-align: left;
+  margin-top: 19px;
+  gap: 14px;
+  width: 100%;
+}
+.shell .task h3 {
+  margin-top: 6px;
+}
+.task p {
+  line-height: 1.58;
+  max-width: 60ch;
+}
+.textlink {
+  font-weight: 630;
+  font-size: 13px;
+  margin-top: 13px;
+  color: var(--purple);
+}
+.task:hover .textlink {
+  text-decoration: underline;
+}
+.tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 10%, white);
+  display: grid;
+  place-items: center;
+  color: var(--purple);
+  flex: none;
+}
+.allocation {
+  margin-top: 16px;
+  gap: 5%;
+  justify-content: space-evenly;
+}
+.allocation > div:last-child {
+  flex: 1;
+  max-width: 270px;
+}
+.allocation > div:last-child > div {
+  color: var(--sub);
+  font-size: 12px;
+  margin: 9px 0;
+  gap: 7px;
+}
+.allocation i {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+.allocation b {
+  margin-left: auto;
+  color: var(--ink);
+  font-weight: 640;
+}
+.eventsTable {
+  min-width: 780px;
+}
+.eventsTable :is(th, td) {
+  text-align: left;
+  font-size: 13px;
+}
+.eventsTable th {
+  font-size: 12px;
+}
+.eventsTable td:nth-child(2),
+.eventsTable td:nth-child(4) {
+  font-weight: 500;
+  color: var(--sub);
+}
+.eventsTable .eventLink,
+.listRow {
+  text-align: left;
+  gap: 12px;
+}
+.eventLink span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 340px;
+}
+.eventLink small,
+.listRow small {
+  margin-top: 3px;
+}
+.tools > div:first-child {
+  width: min(420px, 65%);
+}
+button.listRow {
+  width: 100%;
+  text-align: left;
+  gap: 13px;
+  font-weight: 580;
+  border-bottom: 1px solid var(--edge);
+  padding: 18px 20px;
+}
+button.listRow:last-child {
+  border: 0;
+}
+.pad .listRow {
+  padding-inline: 4px;
+}
+.tabStrip {
+  border-bottom: 1px solid #dbe0ed;
+  margin: 0 0 20px;
+  overflow: auto;
+  gap: 26px;
+}
+.tabStrip button {
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 3px 0 13px;
+  font-weight: 540;
+  color: var(--sub);
+}
+.tabStrip button[aria-current] {
+  color: var(--purple);
+  box-shadow: inset 0 -3px var(--purple);
+  font-weight: 650;
+}
+.permission {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.localNote {
+  margin: 16px 0;
+  font-size: 13px;
+}
+@media (max-width: 1280px) {
+  .platform {
+    --sidebar: 210px;
+  }
+  .shell main {
+    width: 95%;
+  }
+  .side {
+    padding-inline: 9px;
+  }
+  .metrics,
+  .duo,
+  .facts {
+    gap: 12px;
+  }
+  .metrics button.metric,
+  .facts > div {
+    padding: 15px;
+  }
+  .shell .pad {
+    padding: 18px;
+  }
+  .shell .hero {
+    padding: 23px;
+  }
+  .shell .money {
+    margin-right: 0;
+  }
+  .shell .hero button {
+    padding: 10px;
+  }
+  .allocation {
+    gap: 2%;
+  }
+  .shell table:not(.eventsTable) {
+    min-width: 865px;
+  }
+  .shell .grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+}
+@media (max-width: 1150px) {
+  .side {
+    display: none;
+  }
+  .shell {
+    margin-left: 0;
+  }
+  button.hamburger {
+    display: flex;
+  }
+  .shell main {
+    width: 93%;
+  }
+}
+@media (max-width: 940px) {
+  .duo,
+  .shell .grid {
+    grid-template-columns: 1fr;
+  }
+  .duo {
+    gap: 0;
+  }
+  .metrics,
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .toolbar {
+    gap: 16px;
+  }
+  .shell main {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .toolbar {
+    height: 58px;
+    gap: 13px;
+  }
+  .toolbar .demo {
+    position: static;
+  }
+  .toolbar .lookup span {
+    display: none;
+  }
+  .toolbar button.lookup {
+    border: 0;
+    padding: 0;
+  }
+  .shell .pad {
+    padding: 15px;
+  }
+  .pageTitle.line,
+  .pageTitle .line,
+  .permission,
+  .tools {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .pageTitle .line {
+    gap: 8px;
+  }
+  .metrics button.metric,
+  .facts > div {
+    padding: 11px;
+    gap: 5px;
+  }
+  .metrics b {
+    font-size: 24px;
+  }
+  .metrics span {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .metrics small {
+    font-size: 11px;
+  }
+  .metrics span svg {
+    display: none;
+  }
+  .allocation {
+    flex-wrap: wrap;
+  }
+  .allocation > div:last-child {
+    min-width: 136px;
+  }
+  .focus .line {
+    flex-wrap: wrap;
+  }
+  .tools > div:first-child {
+    width: 100%;
+  }
+  .shell .task {
+    gap: 8px;
+  }
+  .task .tile {
+    display: none;
+  }
+  .tabStrip {
+    gap: 18px;
+  }
+  .shell .hero {
+    padding: 18px;
+  }
+  .shell .hero button {
+    padding: 9px;
+  }
+  .org {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .permission > div {
+    width: 100%;
+  }
+}
